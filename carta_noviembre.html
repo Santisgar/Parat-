@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ocho meses · Una promesa</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital@0;1&family=Reenie+Beanie&display=swap');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --kraft:    #c9a77a;
+  --kraft-2:  #b8935f;
+  --paper:    #fbf7ee;
+  --ink:      #232b3b;
+  --ink-soft: #5b6477;
+  --stamp:    #c0392b;
+  --blue:     #2b4a7a;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.18), transparent 55%),
+    repeating-linear-gradient(45deg, rgba(90,60,20,0.04) 0 3px, transparent 3px 7px),
+    var(--kraft);
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  color: var(--ink);
+  display: flex;
+  justify-content: center;
+  padding: 50px 16px 70px;
+}
+
+.mesa { width: 100%; max-width: 520px; position: relative; }
+
+/* letter */
+.carta {
+  background: var(--paper);
+  background-image: repeating-linear-gradient(0deg, transparent 0 31px, rgba(43,74,122,0.08) 31px 32px);
+  padding: 50px 42px 46px 54px;
+  position: relative;
+  box-shadow: 0 22px 50px rgba(60,35,10,0.4), 0 2px 0 rgba(0,0,0,0.05);
+  transform: rotate(-0.7deg);
+  animation: llega 0.9s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes llega {
+  from { opacity: 0; transform: translateY(30px) rotate(1.5deg); }
+  to   { opacity: 1; transform: translateY(0) rotate(-0.7deg); }
+}
+/* red margin line */
+.carta::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 38px;
+  width: 1px; background: rgba(192,57,43,0.35);
+}
+
+/* tape */
+.cinta {
+  position: absolute; top: -14px; left: 50%;
+  width: 110px; height: 28px;
+  transform: translateX(-50%) rotate(2deg);
+  background: rgba(240,220,160,0.7);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.fecha {
+  font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: 18px;
+}
+h1 {
+  font-family: 'Special Elite', monospace;
+  font-weight: 400; font-size: 31px; line-height: 1.2;
+  color: var(--ink); margin-bottom: 6px;
+}
+.sub {
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 26px; color: var(--blue); margin-bottom: 26px;
+}
+
+p {
+  font-size: 16px; line-height: 32px;
+  margin-bottom: 32px;
+}
+p.pegado { margin-bottom: 0; }
+
+.subrayado {
+  background: linear-gradient(transparent 62%, rgba(255,214,102,0.7) 62%);
+}
+
+/* stamp */
+.sello {
+  position: absolute; right: 26px; top: 170px;
+  border: 3px solid var(--stamp); color: var(--stamp);
+  font-family: 'Special Elite', monospace;
+  font-size: 15px; letter-spacing: 3px; text-transform: uppercase;
+  padding: 6px 12px; border-radius: 4px;
+  opacity: 0; transform: rotate(-12deg) scale(2.2);
+  animation: sella 0.45s cubic-bezier(0.5,0,0.3,1) 2.4s forwards;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+@keyframes sella {
+  60%  { opacity: 0.85; transform: rotate(-12deg) scale(0.92); }
+  100% { opacity: 0.8;  transform: rotate(-12deg) scale(1); }
+}
+
+.firma {
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 34px; line-height: 1.1;
+  color: var(--blue); margin-top: 6px;
+}
+
+/* voucher */
+.vale {
+  margin: 34px 6px 0;
+  position: relative;
+  background: #fff8e1;
+  border: 2.5px dashed var(--ink);
+  border-radius: 10px;
+  padding: 24px 24px 22px;
+  text-align: center;
+  box-shadow: 0 14px 30px rgba(60,35,10,0.35);
+  transform: rotate(1deg);
+  animation: llega2 0.9s cubic-bezier(0.16,1,0.3,1) 1.2s both;
+}
+@keyframes llega2 {
+  from { opacity: 0; transform: translateY(24px) rotate(-2deg); }
+  to   { opacity: 1; transform: translateY(0) rotate(1deg); }
+}
+.vale::before, .vale::after {
+  content: ''; position: absolute; top: 50%; width: 22px; height: 22px;
+  background: var(--kraft); border-radius: 50%;
+  transform: translateY(-50%);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.25);
+}
+.vale::before { left: -13px; }
+.vale::after  { right: -13px; }
+
+.vale .tijera { position: absolute; top: -13px; left: 26px; font-size: 18px; background: var(--kraft); padding: 0 4px; }
+
+.vale small {
+  display: block; font-size: 11px; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--ink-soft);
+}
+.vale .titulo {
+  font-family: 'Special Elite', monospace;
+  font-size: 25px; margin: 8px 0 6px; color: var(--stamp);
+}
+.vale .detalle {
+  font-size: 14px; line-height: 1.7; color: var(--ink);
+}
+.vale .linea {
+  margin-top: 14px; padding-top: 12px;
+  border-top: 1px solid rgba(35,43,59,0.25);
+  display: flex; justify-content: space-between;
+  font-size: 11.5px; color: var(--ink-soft); text-align: left;
+}
+.vale .linea span:last-child { text-align: right; }
+.vale .firmita {
+  font-family: 'Reenie Beanie', cursive; font-size: 24px; color: var(--blue);
+  line-height: 1;
+}
+
+@media (max-width: 520px) {
+  .carta { padding: 42px 22px 38px 40px; }
+  .carta::before { left: 28px; }
+  h1 { font-size: 25px; }
+  p { font-size: 15px; line-height: 30px; margin-bottom: 30px; }
+  .sello { right: 12px; top: 150px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carta, .vale { animation: none; opacity: 1; }
+  .sello { animation: none; opacity: 0.8; transform: rotate(-12deg); }
+}
+</style>
+</head>
+<body>
+
+<div class="mesa">
+
+  <div class="carta">
+    <div class="cinta"></div>
+    <div class="sello">Garantizado</div>
+
+    <div class="fecha">Mes ocho &middot; con cariño</div>
+    <h1>Una promesa<br>para este mes</h1>
+    <div class="sub">de las que sí se cumplen</div>
+
+    <p>Hoy cumplimos ocho meses y, siendo sincero contigo, hubiéramos querido que este mesiversario fuera diferente. Me habría encantado tenerlo todo listo: el detalle, el plan, el momento perfecto. Pero a veces las cosas no salen como uno las imagina, y esta vez nos tocó así.</p>
+
+    <p>Sin embargo, <span class="subrayado">a pesar de eso, siempre te voy a demostrar cuánto te amo</span>. No necesito que el día sea perfecto para que lo sientas; lo hago en los mensajes, en estar pendiente, en escucharte, en acordarme de lo pequeño que a ti te importa.</p>
+
+    <p>Y quiero que tengas algo clarísimo: <span class="subrayado">voy a buscar la manera de darte un regalo, tenlo por seguro</span>. Puede que no llegue hoy, pero llegará, y va a llegar pensando en ti.</p>
+
+    <p>Quiero ser honesto con algo más: me dio un poco de tristeza darme cuenta de que este mes no iba a ser como lo soñé. Llevaba días pensando en cómo sorprenderte, en qué decirte, en cómo hacer que se sintiera especial. Y aunque no salió como quería, entendí que lo importante no es que el día sea perfecto, sino que tú sepas que cuentas conmigo en los días buenos y también en los que no salen bien.</p>
+
+    <p>Ocho meses dan para mirar atrás con orgullo. Pienso en cómo empezamos, en lo nerviosos que estábamos al principio, en las conversaciones que no querían terminar, en las veces que nos reímos de cosas que nadie más entendería. Y pienso en todo lo que hemos aprendido desde entonces: a escucharnos, a hablar claro, a tenernos paciencia, a elegirnos aun cuando las cosas se complican.</p>
+
+    <p>Si algo me ha enseñado esta relación es que el amor no se mide por lo grande de los gestos, sino por la constancia. Por estar. Por el mensaje de buenos días, por preguntar cómo te fue, por acordarme de lo que te preocupa y de lo que te hace feliz. Eso es lo que quiero seguir haciendo contigo, mes tras mes, sin depender de una fecha en el calendario.</p>
+
+    <p>Ocho meses y lo que más me queda es gratitud. Gracias por la paciencia, por entender, por no soltarme cuando las cosas no salen como esperábamos. Gracias por no hacerme sentir mal cuando fallo, y por darme siempre la oportunidad de hacerlo mejor. Eso vale más que cualquier regalo, y lo sé.</p>
+
+    <p>Así que lee esto como lo que es: una promesa. No una excusa, no un "luego vemos", sino un compromiso real. Te mereces un detalle pensado, hecho con tiempo y con ganas, y voy a dártelo. Cuando llegue ese día, quiero que recuerdes que desde hoy ya estaba en camino.</p>
+
+    <p>Mientras tanto, quiero que te quedes con esto: te amo hoy, te amaba ayer y quiero seguir amándote mañana. No hace falta una fecha especial para que eso sea verdad, pero hoy es un buen día para decírtelo con todas las letras. Gracias por estos ocho meses, por cada risa, cada abrazo y cada momento que hemos compartido. Lo mejor de mi vida en este tiempo has sido tú.</p>
+
+    <p class="pegado">Feliz 8 meses, mi amada.</p>
+    <div class="firma">Te amo como no he amado a nadie en mi vida</div>
+  </div>
+
+  <div class="vale">
+    <span class="tijera">✂</span>
+    <small>Vale por</small>
+    <div class="titulo">1 regalo pendiente</div>
+    <div class="detalle">Hecho a tu medida, con todo mi cariño.<br>Fecha de entrega: en cuanto encuentre la manera.</div>
+    <div class="linea">
+      <span>Válido: siempre<br>Sin vencimiento</span>
+      <span><span class="firmita">tu novio</span><br>firma del que promete</span>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
