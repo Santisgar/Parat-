@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nueve meses · Una pausa, no un final</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Jost:wght@300;400&family=Homemade+Apple&display=swap');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --dusk-top: #151b30;
+  --dusk-mid: #2b2f4d;
+  --dusk-low: #5a4560;
+  --glow:     #e9b17a;
+  --page:     #f8f3e8;
+  --page-2:   #efe6d2;
+  --ink:      #2b2a33;
+  --ink-soft: #6d6a7a;
+  --wine:     #8a3a4d;
+  --gold:     #b98a4a;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--dusk-top) 0%, var(--dusk-mid) 55%, var(--dusk-low) 100%);
+  font-family: 'Newsreader', Georgia, serif;
+  color: var(--ink);
+  display: flex;
+  justify-content: center;
+  padding: 50px 16px 80px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* faint stars */
+.estrellas { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.estrellas i {
+  position: absolute; width: 2px; height: 2px; border-radius: 50%;
+  background: #fff; opacity: 0.4;
+  animation: titila 4s ease-in-out infinite;
+}
+@keyframes titila { 50% { opacity: 0.08; } }
+
+/* warm horizon glow */
+body::after {
+  content: ''; position: fixed; left: 0; right: 0; bottom: 0; height: 40vh;
+  background: radial-gradient(ellipse 70% 100% at 50% 100%, rgba(233,177,122,0.28), transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+.libro { position: relative; z-index: 1; width: 100%; max-width: 540px; }
+
+.pagina {
+  background: var(--page);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(255,255,255,0.6), transparent 45%),
+    linear-gradient(90deg, rgba(120,90,50,0.07), transparent 6%);
+  border-radius: 4px 10px 10px 4px;
+  padding: 56px 46px 50px 52px;
+  box-shadow:
+    0 30px 70px rgba(5,8,20,0.55),
+    inset 3px 0 0 rgba(120,90,50,0.12);
+  position: relative;
+  animation: abre 1.2s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes abre {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* bookmark ribbon */
+.marcador {
+  position: absolute; top: -10px; right: 38px;
+  width: 26px; height: 92px;
+  background: var(--wine);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  animation: cae 1s cubic-bezier(0.34,1.56,0.64,1) 0.8s both;
+}
+@keyframes cae {
+  from { transform: translateY(-60px); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+/* two paths */
+.caminos { display: flex; justify-content: center; margin-bottom: 14px; }
+.caminos svg { overflow: visible; }
+.hilo {
+  fill: none; stroke-width: 1.8; stroke-linecap: round;
+  stroke-dasharray: 460; stroke-dashoffset: 460;
+  animation: traza 3.6s ease-out 0.5s forwards;
+}
+.hilo.a { stroke: var(--wine); }
+.hilo.b { stroke: var(--gold); animation-delay: 0.7s; }
+.puntos {
+  fill: none; stroke: rgba(43,42,51,0.35); stroke-width: 1.3;
+  stroke-dasharray: 3 6;
+  opacity: 0; animation: aparece 1.2s ease-out 3.8s forwards;
+}
+@keyframes traza { to { stroke-dashoffset: 0; } }
+@keyframes aparece { to { opacity: 1; } }
+
+.cap {
+  text-align: center;
+  font-family: 'Jost', sans-serif;
+  font-size: 11px; letter-spacing: 6px; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+h1 {
+  text-align: center;
+  font-weight: 300; font-style: italic;
+  font-size: 36px; line-height: 1.15;
+  margin: 10px 0 8px;
+}
+.sub {
+  text-align: center; font-size: 15px; color: var(--ink-soft);
+  font-style: italic; margin-bottom: 30px;
+}
+
+.adorno {
+  text-align: center; color: var(--gold); letter-spacing: 10px;
+  font-size: 12px; margin-bottom: 30px;
+}
+
+p {
+  font-size: 17.5px; line-height: 1.9; font-weight: 300;
+  margin-bottom: 22px;
+}
+p:first-of-type::first-letter {
+  font-size: 56px; float: left; line-height: 0.8;
+  margin: 6px 10px 0 0; color: var(--wine); font-style: normal;
+}
+
+.destacada {
+  margin: 30px 0;
+  padding: 20px 8px;
+  text-align: center;
+  font-style: italic; font-size: 21px; line-height: 1.6;
+  color: var(--wine);
+  border-top: 1px solid rgba(138,58,77,0.3);
+  border-bottom: 1px solid rgba(138,58,77,0.3);
+}
+
+.firma {
+  margin-top: 34px; text-align: center;
+  font-family: 'Homemade Apple', cursive;
+  font-size: 19px; line-height: 1.8; color: var(--wine);
+}
+.continuara {
+  margin-top: 26px; text-align: center;
+  font-family: 'Jost', sans-serif; font-size: 11px;
+  letter-spacing: 6px; text-transform: uppercase; color: var(--gold);
+}
+
+@media (max-width: 540px) {
+  .pagina { padding: 46px 24px 42px 28px; }
+  h1 { font-size: 29px; }
+  p { font-size: 16.5px; }
+  .destacada { font-size: 18.5px; }
+  .firma { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pagina, .marcador { animation: none; }
+  .hilo { animation: none; stroke-dashoffset: 0; }
+  .puntos { animation: none; opacity: 1; }
+  .estrellas i { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="estrellas" id="estrellas"></div>
+
+<div class="libro">
+  <div class="pagina">
+    <div class="marcador"></div>
+
+    <div class="caminos">
+      <svg width="300" height="84" viewBox="0 0 300 84" aria-hidden="true">
+        <!-- dotted promise: where the paths meet again -->
+        <path class="puntos" d="M214 42 C240 42 262 42 288 42"/>
+        <!-- two paths: start together, drift apart, come close again -->
+        <path class="hilo a" d="M8 42 C60 42 80 8 140 10 C190 12 200 36 288 42"/>
+        <path class="hilo b" d="M8 42 C60 42 80 76 140 74 C190 72 200 48 288 42"/>
+      </svg>
+    </div>
+
+    <div class="cap">Mes nueve</div>
+    <h1>Una pausa,<br>no un final</h1>
+    <div class="sub">para ti, con todo lo que siento</div>
+    <div class="adorno">· · ·</div>
+
+    <p>Hoy cumplimos nueve meses, y esta carta es muy distinta a las anteriores. Esta semana tomamos una decisión difícil: hacer una pausa en lo nuestro para que yo pueda dedicarme a cumplir mis metas. No fue una decisión fácil, no fue una decisión ligera, y quiero que sepas que cada palabra que te escribo hoy sale desde lo más sincero que tengo.</p>
+
+    <p>Lo primero que quiero decirte, antes que cualquier otra cosa, es esto: no terminamos porque el cariño se acabara. No terminamos porque algo haya dejado de importar. Lo que siento por ti sigue exactamente donde estaba, igual de grande, igual de firme. Lo único que cambia es la forma en la que, por ahora, vamos a caminar.</p>
+
+    <div class="destacada">Nada de lo que siento por ti va a cambiar. Lo único que cambia es el momento.</div>
+
+    <p>Sé que duele. A mí también me duele, y no voy a fingir que no. Pero también sé que a veces amar a alguien significa darle espacio, y darse espacio uno mismo, para llegar a ese amor siendo una mejor versión. Quiero cumplir lo que tengo que cumplir para poder estar contigo con la cabeza tranquila, con el corazón completo y con más para ofrecerte. Te mereces eso, y yo quiero poder dártelo.</p>
+
+    <p>Quiero agradecerte por la forma en la que lo entendiste. Por no hacerlo más difícil, por tu madurez, por tu cariño incluso en un momento tan complicado. Eso me confirma, una vez más, la persona tan especial que eres, y lo afortunado que fui de tenerte estos nueve meses a mi lado.</p>
+
+    <p>Porque fueron nueve meses preciosos. Nueve meses de risas, de conversaciones largas, de aprender a conocernos, de sentirnos en casa el uno con el otro. Nada de eso se borra. Cada recuerdo, cada detalle, cada momento sigue siendo mío y sigue siendo tuyo, y lo cuido con muchísimo cariño.</p>
+
+    <p>Quiero que tengas algo clarísimo: no desaparezco. Sigo siendo alguien que te quiere, que te apoya y que celebra tus logros como si fueran míos. Si algún día me necesitas, aquí voy a estar. Y en lo que dependa de mí, cuando llegue el momento y ambos estemos listos, mi deseo más grande es que volvamos a encontrarnos, a construir lo nuestro de nuevo, y con más fuerza que antes.</p>
+
+    <p>No te pido que esperes por obligación, porque quiero que seas feliz, que vivas tus propias metas y que sigas creciendo. Pero sí quiero que sepas, con toda la seguridad que puedo darte, que mi corazón sigue apostando por nosotros. Estoy convencido de que lo bueno que se hace con paciencia y con cariño siempre encuentra el camino de regreso.</p>
+
+    <p>Así que cuídate mucho, sigue siendo esa persona luminosa que eres, y recuerda que esto no es un adiós. Es un "hasta pronto". Un punto y seguido, no un punto final.</p>
+
+    <p>Nunca dudes del inmenso amor que te tengo. Nunca dejes de mirarme con esos ojos de amor que brillan y se mueren por estar conmigo. Solo hay que tener un poco de paciencia para que pronto logremos lo que tanto queremos, que tú te conviertas en Nicol García y que juntos fuermos la Familia García Basso.</p>
+    <div class="firma">Feliz 9 meses, mi cachetona.<br>Con todo mi amor, siempre, Andy.</div>
+    <div class="continuara">Continuará</div>
+  </div>
+</div>
+
+<script>
+const cont = document.getElementById('estrellas');
+for (let i = 0; i < 60; i++) {
+  const s = document.createElement('i');
+  s.style.left = Math.random() * 100 + '%';
+  s.style.top = Math.random() * 70 + '%';
+  s.style.animationDelay = (Math.random() * 4) + 's';
+  s.style.animationDuration = (3 + Math.random() * 4) + 's';
+  cont.appendChild(s);
+}
+</script>
+</body>
+</html>
